@@ -55,7 +55,7 @@ export const EXPERIENCE = [
     ],
   },
   {
-    role: 'Senior Frontend Developer',
+    role: 'Frontend Developer',
     company: 'Digilantern Pvt. Ltd.',
     period: 'Sep 2022 – Mar 2025',
     location: 'Delhi, India',
