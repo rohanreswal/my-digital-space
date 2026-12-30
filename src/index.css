@@ -1,0 +1,335 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* svh keeps the layout still while mobile browser bars collapse */
+    --hero-h: max(100svh, 600px);
+  }
+
+  html {
+    background-color: #000000;
+    color: #ffffff;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #000000;
+    color: #ffffff;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Custom minimal scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #000000;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #333333;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #555555;
+  }
+}
+
+/* Lenis smooth scroll rules */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent],
+.lenis [data-lenis-prevent-wheel],
+.lenis [data-lenis-prevent-touch] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* Hero headline: letters rise from behind a mask */
+.hero-title {
+  font-size: clamp(3.4rem, min(15.5vw, 21svh), 10.5rem);
+}
+.reveal-line {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 0.07em 0.06em 0.07em 0;
+  margin: -0.07em 0;
+}
+.reveal-char {
+  display: inline-block;
+  transform: translate3d(0, 115%, 0) rotate(7deg);
+  transform-origin: 0 100%;
+  animation: char-rise 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes char-rise {
+  to {
+    transform: none;
+  }
+}
+
+/* Animated gradient border (project cards + CTA) */
+.star-border {
+  --star-colors: #00f2fe, #4facfe, #7000ff;
+  --star-radius: 26px;
+  position: relative;
+  display: flex;
+  padding: 2px;
+  overflow: hidden;
+  border-radius: var(--star-radius);
+  background: #262626;
+}
+.star-border__inner {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  background: #000;
+  border-radius: calc(var(--star-radius) - 2px);
+}
+.star-border__glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 110%;
+  aspect-ratio: 1;
+  margin: -55% 0 0 -55%;
+  background: conic-gradient(from 0deg, transparent, var(--star-colors), transparent 75%);
+  animation: star-rotate 8s linear infinite;
+}
+.star-border--button {
+  --star-colors: #f6d365, #fda085;
+  --star-radius: 999px;
+}
+.star-border--button .star-border__glow {
+  animation-duration: 3s;
+}
+/* Only cards on screen keep a glow layer; buried ones cost nothing */
+.project-card[data-active='false'] .star-border__glow {
+  display: none;
+}
+@keyframes star-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.project-card {
+  height: 100%;
+  transform-origin: 50% 0;
+  will-change: transform;
+}
+.project-card__media {
+  aspect-ratio: 16 / 10;
+  width: 100%;
+  max-height: clamp(130px, 27svh, 250px);
+}
+@media (min-width: 640px) {
+  .star-border.project-card {
+    --star-radius: 40px;
+  }
+}
+@media (min-width: 768px) {
+  .project-card__media {
+    max-height: clamp(170px, 40svh, 350px);
+  }
+}
+@media (min-width: 1024px) {
+  .star-border.project-card {
+    --star-radius: 56px;
+  }
+}
+
+/* Selected Works horizontal marquee (pure GPU transform) */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-selected-works {
+  display: flex;
+  align-items: center;
+}
+
+.marquee-selected-works__track {
+  display: flex;
+  white-space: nowrap;
+  align-items: center;
+  animation: marquee-scroll 26s linear infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.marquee-selected-works__segment {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.marquee-selected-works__text {
+  font-size: 13vw;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.marquee-selected-works__dash {
+  font-size: 13vw;
+  font-weight: 300;
+  margin: 0 3vw;
+  transform: translateY(-2px);
+}
+
+/* FlowingMenu skill rows — pure CSS GPU marquee */
+.menu__item {
+  position: relative;
+  overflow: hidden;
+  min-height: clamp(82px, 11vh, 108px);
+  display: flex;
+  align-items: center;
+}
+
+.menu__item-link {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: clamp(82px, 11vh, 108px);
+  padding: 1rem 6%;
+  font-size: clamp(1.05rem, 3vh, 2.4rem);
+  font-weight: 900;
+  line-height: 1.15;
+  text-transform: uppercase;
+  color: #000;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 0.25s ease;
+  gap: 1.25rem;
+  letter-spacing: -0.02em;
+}
+
+.menu__item-arrow {
+  width: clamp(1.2rem, 2.8vh, 2.1rem);
+  height: clamp(1.2rem, 2.8vh, 2.1rem);
+}
+
+.menu__item.is-open .menu__item-link {
+  opacity: 0.08;
+}
+
+@media (hover: hover) {
+  .menu__item:hover .menu__item-link {
+    opacity: 0.08;
+  }
+}
+
+.marquee {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: translate3d(0, 102%, 0);
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+  cursor: pointer;
+  will-change: transform;
+}
+
+@media (hover: hover) {
+  .menu__item:hover .marquee {
+    transform: translate3d(0, 0, 0);
+    pointer-events: auto;
+  }
+}
+
+.menu__item.is-open .marquee {
+  transform: translate3d(0, 0, 0);
+  pointer-events: auto;
+}
+
+.marquee__css-track {
+  display: flex;
+  width: max-content;
+  white-space: nowrap;
+  align-items: center;
+  height: 100%;
+  animation: marquee-scroll 24s linear infinite;
+  animation-play-state: paused;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+@media (hover: hover) {
+  .menu__item:hover .marquee__css-track {
+    animation-play-state: running;
+  }
+}
+
+.menu__item.is-open .marquee__css-track {
+  animation-play-state: running;
+}
+
+.marquee__part {
+  display: flex;
+  align-items: center;
+  padding-right: 4vw;
+  flex-shrink: 0;
+}
+
+.marquee__icon-box {
+  display: flex;
+  align-items: center;
+  margin: 0 clamp(1.2rem, 2.8vw, 2.6rem);
+  gap: 0.9rem;
+}
+
+.marquee__icon {
+  height: clamp(24px, 3.8vh, 38px);
+  width: auto;
+}
+
+.marquee__icon.invert-dark {
+  filter: invert(1) brightness(2);
+}
+
+.marquee__text {
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+  font-weight: 800;
+  font-size: clamp(0.95rem, 2.4vh, 1.75rem);
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+
+/* Honor reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-selected-works__track,
+  .marquee__css-track,
+  .star-border__glow,
+  .reveal-char,
+  .cta-ring {
+    animation: none !important;
+  }
+  .reveal-char {
+    transform: none;
+  }
+}
