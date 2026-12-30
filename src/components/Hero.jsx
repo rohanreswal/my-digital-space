@@ -1,12 +1,13 @@
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { Linkedin, Mail, Phone } from 'lucide-react';
+import { Github, Linkedin, Mail, Phone } from 'lucide-react';
 import SkillSphere from './SkillSphere';
 import SplashCursor from './SplashCursor';
 import { HERO_PILLS, PROFILE, SOCIALS } from '../data/portfolio';
 
 const SOCIAL_ICON = {
   LinkedIn: Linkedin,
+  GitHub: Github,
   Phone: Phone,
   Email: Mail,
 };
@@ -82,7 +83,7 @@ export default function Hero() {
           gap: '1.15rem',
         }}
       >
-        <span className="w-[1px] h-8 bg-white/30 flex-shrink-0" />
+        <span className="w-[1px] h-8 bg-white/30 flex-shrink-0 [@media(max-height:700px)]:hidden" />
         {SOCIALS.map(({ label, href, external }) => (
           <a
             key={label}
@@ -98,7 +99,7 @@ export default function Hero() {
             </span>
           </a>
         ))}
-        <span className="w-[1px] h-8 bg-white/30 flex-shrink-0" />
+        <span className="w-[1px] h-8 bg-white/30 flex-shrink-0 [@media(max-height:700px)]:hidden" />
       </motion.div>
 
       {/* Rotating circular "GET IN TOUCH" CTA (desktop) */}
@@ -179,7 +180,7 @@ export default function Hero() {
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.7, delay: 0.35, ease: 'easeOut' }}
-            className="flex flex-col items-center gap-6"
+            className="flex flex-col items-center gap-[clamp(0.75rem,2.8svh,1.5rem)]"
           >
             {SOCIALS.map(({ label, href, external }) => {
               const Icon = SOCIAL_ICON[label] || Mail;

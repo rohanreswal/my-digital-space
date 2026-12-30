@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Check, Copy, Linkedin, MapPin, Phone } from 'lucide-react';
+import { ArrowUpRight, Check, Copy, Github, Linkedin, MapPin, Phone } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
 
 const containerVariants = {
@@ -39,6 +39,13 @@ export default function ContactSection() {
       display: PROFILE.linkedinDisplay,
       href: PROFILE.linkedin,
       icon: Linkedin,
+      external: true,
+    },
+    {
+      label: 'GitHub',
+      display: PROFILE.githubDisplay,
+      href: PROFILE.github,
+      icon: Github,
       external: true,
     },
     {

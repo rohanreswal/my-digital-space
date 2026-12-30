@@ -10,6 +10,8 @@ export const PROFILE = {
   phoneHref: 'tel:+919625778089',
   linkedin: 'https://www.linkedin.com/in/its-dev-sohan',
   linkedinDisplay: 'linkedin.com/in/its-dev-sohan',
+  github: 'https://github.com/rohanreswal',
+  githubDisplay: 'github.com/rohanreswal',
   years: '4+',
   availability: 'Immediate Joiner · Open to On-site, Hybrid & Remote',
   summary:
@@ -21,6 +23,12 @@ export const SOCIALS = [
     label: 'LinkedIn',
     href: PROFILE.linkedin,
     display: PROFILE.linkedinDisplay,
+    external: true,
+  },
+  {
+    label: 'GitHub',
+    href: PROFILE.github,
+    display: PROFILE.githubDisplay,
     external: true,
   },
   {
